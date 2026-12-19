@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The House Food &amp; Fun — Seu Drink Exclusivo</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#0d0d10',
+            wine: '#1a0f14',
+            wineLight: '#2c1720',
+            gold: '#f5a623',
+            goldLight: '#ffd27d',
+            perk: '#ff6b2b',
+            cream: '#F9F3EA',
+          },
+          fontFamily: {
+            display: ['Cinzel', '"Playfair Display"', 'Georgia', 'serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Fundo Pop Speakeasy elegante com profundidade e glow neon sutil */
+    body {
+      background-color: #0d0d10;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 107, 43, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(245, 166, 35, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(92, 24, 42, 0.38) 0%, transparent 55%),
+        linear-gradient(180deg, #130b0f 0%, #0d0d10 100%);
+      color: #F9F3EA;
+      min-height: 100vh;
+    }
+
+    /* Card Glassmorphism escuro */
+    .speakeasy-card {
+      background: rgba(26, 15, 20, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(245, 166, 35, 0.24);
+      box-shadow: 0 22px 55px -18px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Carta de drink (efeito menu oficial cinematográfico) */
+    .drink-menu-card {
+      background: linear-gradient(160deg, rgba(36, 18, 25, 0.96) 0%, rgba(15, 12, 16, 0.98) 100%);
+      border: 1px solid rgba(245, 166, 35, 0.48);
+      box-shadow:
+        0 26px 65px -16px rgba(0, 0, 0, 0.9),
+        0 0 32px -12px rgba(255, 107, 43, 0.25),
+        inset 0 0 0 1px rgba(249, 243, 234, 0.06);
+    }
+
+    /* Glow sutil no logo neon */
+    .neon-title {
+      text-shadow: 0 0 18px rgba(245, 166, 35, 0.32), 0 0 36px rgba(255, 107, 43, 0.16);
+    }
+
+    /* Animação do shaker / taça no loading */
+    @keyframes shakeGlass {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      25% { transform: rotate(-11deg) translateY(-4px); }
+      50% { transform: rotate(9deg) translateY(-2px); }
+      75% { transform: rotate(-6deg) translateY(-5px); }
+    }
+    .animate-shake-glass {
+      animation: shakeGlass 1.3s ease-in-out infinite;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    /* Barra de sabor com transição suave */
+    .flavor-bar-fill {
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0d0d10; }
+    ::-webkit-scrollbar-thumb { background: #4a2a1e; border-radius: 999px; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-perk/30 selection:text-cream">
+
+  <!-- Container Principal -->
+  <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-7 sm:py-11">
+
+    <!-- Cabeçalho Oficial The House -->
+    <header class="text-center mb-7 animate-fade-in">
+      <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-wider text-cream neon-title">
+        THE HOUSE
+      </h1>
+      <p class="font-serif italic text-lg sm:text-2xl text-gold mt-0.5 tracking-wide">
+        Food &amp; Fun
+      </p>
+
+      <p class="mt-3 text-xs sm:text-sm text-cream/75 max-w-md mx-auto leading-relaxed">
+        Transformando pequenos momentos em grandes histórias.
+      </p>
+
+    </header>
+
+    <!-- ABA 1: QUESTIONÁRIO -->
+    <div id="quiz-view">
+      <!-- ETAPA 1: FORMULÁRIO -->
+      <main id="form-section" class="speakeasy-card rounded-3xl p-6 sm:p-9 animate-fade-in">
+        <form id="drink-form" class="space-y-7" novalidate>
+          <!-- Nome do Cliente -->
+          <div>
+            <label for="userName" class="block font-serif text-lg sm:text-xl text-cream mb-1.5">
+              Como podemos te chamar?
+            </label>
+            <input
+              type="text"
+              id="userName"
+              name="userName"
+              class="w-full rounded-2xl bg-charcoal/85 border border-gold/25 px-4 py-3.5 text-cream placeholder:text-cream/35 focus:outline-none focus:border-perk focus:ring-2 focus:ring-perk/25 transition"
+            />
+          </div>
+
+          <hr class="border-gold/15" />
+
+          <!-- Pergunta 1 -->
+          <div>
+            <label for="movieOrSeries" class="block font-serif text-lg sm:text-xl text-cream mb-1.5">
+              <span class="text-perk mr-1">1.</span> Se a sua vida fosse um filme ou uma série, qual seria?
+            </label>
+            <p class="text-xs sm:text-sm text-cream/60 mb-3">
+              Vale aquele que você ama ou com o qual mais se identifica.
+            </p>
+            <input
+              type="text"
+              id="movieOrSeries"
+              name="movieOrSeries"
+              required
+              class="w-full rounded-2xl bg-charcoal/85 border border-gold/25 px-4 py-3.5 text-cream placeholder:text-cream/35 focus:outline-none focus:border-perk focus:ring-2 focus:ring-perk/25 transition"
+            />
+          </div>
+
+          <!-- Pergunta 2 -->
+          <div>
+            <label for="character" class="block font-serif text-lg sm:text-xl text-cream mb-1.5">
+              <span class="text-perk mr-1">2.</span> Qual personagem do cinema ou das séries tem um pouquinho de você? E por quê?
+            </label>
+            <textarea
+              id="character"
+              name="character"
+              rows="3"
+              required
+              class="w-full rounded-2xl bg-charcoal/85 border border-gold/25 px-4 py-3.5 text-cream placeholder:text-cream/35 focus:outline-none focus:border-perk focus:ring-2 focus:ring-perk/25 transition resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Pergunta 3: Campo de texto livre -->
+          <div>
+            <label for="selectedFlavor" class="block font-serif text-lg sm:text-xl text-cream mb-1.5">
+              <span class="text-perk mr-1">3.</span> Qual sabor mais combina com a sua personalidade?
+            </label>
+            <p class="text-xs sm:text-sm text-cream/60 mb-3">
+              Doce, cítrico, amargo, picante, refrescante ou uma mistura surpreendente? Escreva do seu jeito.
+            </p>
+            <textarea
+              id="selectedFlavor"
+              name="selectedFlavor"
+              rows="2"
+              required
+              class="w-full rounded-2xl bg-charcoal/85 border border-gold/25 px-4 py-3.5 text-cream placeholder:text-cream/35 focus:outline-none focus:border-perk focus:ring-2 focus:ring-perk/25 transition resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Pergunta 4: Campo de texto livre -->
+          <div>
+            <label for="selectedFeeling" class="block font-serif text-lg sm:text-xl text-cream mb-1.5">
+              <span class="text-perk mr-1">4.</span> Se pudesse escolher uma sensação para experimentar no primeiro gole, qual seria?
+            </label>
+            <p class="text-xs sm:text-sm text-cream/60 mb-3">
+              Nostalgia, liberdade, alegria, romance, aventura ou mistério? Conte pra gente.
+            </p>
+            <textarea
+              id="selectedFeeling"
+              name="selectedFeeling"
+              rows="2"
+              required
+              class="w-full rounded-2xl bg-charcoal/85 border border-gold/25 px-4 py-3.5 text-cream placeholder:text-cream/35 focus:outline-none focus:border-perk focus:ring-2 focus:ring-perk/25 transition resize-none"
+            ></textarea>
+          </div>
+
+          <hr class="border-gold/15" />
+
+          <!-- Pergunta 5 -->
+          <div class="space-y-4">
+            <h2 class="font-serif text-lg sm:text-xl text-cream">
+              <span class="text-perk mr-1">5.</span> O que não pode faltar no seu drink?
+            </h2>
+
+            <!-- Ingredientes favoritos -->
+            <div>
+              <label for="mustHave" class="block text-sm text-cream/85 mb-1.5">
+                Ingredientes favoritos / o que <span class="text-goldLight font-medium">não pode faltar</span>:
+              </label>
+              <input
+                type="text"
+                id="mustHave"
+                class="w-full rounded-2xl bg-charcoal/85 border border-gold/25 px-4 py-3 text-sm text-cream placeholder:text-cream/35 focus:outline-none focus:border-perk focus:ring-2 focus:ring-perk/25 transition"
+              />
+            </div>
+          </div>
+
+          <!-- Mensagem de erro inline -->
+          <div id="form-error" class="hidden rounded-2xl bg-rose-950/75 border border-rose-400/40 px-4 py-3 text-sm text-rose-200">
+            Por favor, preencha as perguntas 1, 2, 3 e 4 para analisarmos a sua história!
+          </div>
+
+          <!-- Botão de Submissão -->
+          <button
+            type="submit"
+            id="submit-btn"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-gold via-[#ff8c3a] to-perk text-charcoal font-extrabold text-base sm:text-lg shadow-lg shadow-perk/25 hover:brightness-110 active:scale-[0.98] transition flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <span>Descobrir Meu Drink na The House</span>
+          </button>
+        </form>
+      </main>
+
+      <!-- ETAPA 2: TELA DE LOADING -->
+      <section id="loading-section" class="hidden speakeasy-card rounded-3xl p-10 sm:p-14 text-center">
+        <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-perk/15 border border-gold/40 flex items-center justify-center shadow-lg shadow-perk/20">
+          <svg class="w-10 h-10 text-gold animate-shake-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 22h8" />
+            <path d="M12 11v11" />
+            <path d="M5 3h14l-7 8-7-8z" />
+            <path d="M8 6h8" stroke-opacity="0.5" />
+          </svg>
+        </div>
+        <h2 class="font-serif text-2xl sm:text-3xl text-cream mb-2">
+          O bartender está analisando a sua história...
+        </h2>
+        <p class="text-sm text-goldLight/80 max-w-sm mx-auto">
+          Consultando os drinks oficiais do cardápio The House para encontrar o match perfeito.
+        </p>
+        <div class="mt-6 flex justify-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-perk animate-bounce" style="animation-delay: 0ms;"></span>
+          <span class="w-2 h-2 rounded-full bg-gold animate-bounce" style="animation-delay: 150ms;"></span>
+          <span class="w-2 h-2 rounded-full bg-perk animate-bounce" style="animation-delay: 300ms;"></span>
+        </div>
+      </section>
+
+      <!-- ETAPA 3: CARTA DO SEU DRINK (RESULTADO) -->
+      <section id="result-section" class="hidden animate-fade-in space-y-5">
+        <article class="drink-menu-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+          <div class="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-perk/15 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-gold/10 blur-3xl"></div>
+
+          <!-- Topo da Carta -->
+          <div class="text-center border-b border-gold/25 pb-6 mb-6 relative">
+            <p class="text-[11px] uppercase tracking-[0.26em] text-gold font-semibold mb-3">
+              Match Oficial • The House Food &amp; Fun
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+              <span id="res-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-wineLight text-goldLight border border-gold/30">
+                Drinks by The House
+              </span>
+              <span id="res-match-score" class="px-3 py-1 rounded-full text-xs font-bold bg-perk/20 text-[#ffb085] border border-perk/45">
+                96% Compatível
+              </span>
+            </div>
+
+            <h2 id="res-drink-name" class="font-display text-3xl sm:text-4xl font-bold text-cream tracking-wide leading-tight">
+              NOME DO DRINK
+            </h2>
+
+            <p id="res-card-title" class="mt-1.5 font-serif italic text-goldLight text-base sm:text-lg">
+              Título da carta
+            </p>
+          </div>
+
+          <!-- Descrição Oficial do Cardápio -->
+          <div class="bg-charcoal/60 rounded-2xl p-5 border border-gold/20 mb-6">
+            <h3 class="text-[11px] uppercase tracking-[0.22em] text-gold font-semibold mb-2">
+              Descrição Oficial do Cardápio Zig
+            </h3>
+            <p id="res-official-desc" class="text-sm sm:text-base text-cream/90 leading-relaxed"></p>
+          </div>
+
+          <!-- Por que combina -->
+          <div class="mb-6">
+            <h3 class="text-[11px] uppercase tracking-[0.22em] text-perk font-semibold mb-2 flex items-center gap-2">
+              Por que esse drink é a sua cara
+            </h3>
+            <p id="res-why" class="text-sm sm:text-base text-cream/90 leading-relaxed"></p>
+          </div>
+
+          <!-- Perfil de Sabor (0-100) -->
+          <div class="bg-charcoal/60 rounded-2xl p-5 border border-gold/15 mb-6">
+            <h3 class="text-[11px] uppercase tracking-[0.22em] text-gold font-semibold mb-4">
+              Perfil de Sabor
+            </h3>
+            <div id="res-flavor-bars" class="space-y-3"></div>
+          </div>
+
+          <!-- Segunda Opção (Alternativa) -->
+          <div class="rounded-2xl p-4 sm:p-5 bg-wineLight/60 border border-gold/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-goldLight/80 font-semibold">
+                Segunda Opção no Cardápio
+              </p>
+              <p id="res-second-name" class="font-display text-lg text-cream font-bold mt-0.5">—</p>
+              <p id="res-second-desc" class="text-xs text-cream/70 mt-0.5 line-clamp-2"></p>
+            </div>
+          </div>
+        </article>
+
+        <button
+          type="button"
+          id="restart-btn"
+          class="w-full py-3.5 px-5 rounded-2xl border border-gold/35 text-goldLight font-semibold text-sm hover:bg-gold/10 active:scale-[0.98] transition cursor-pointer"
+        >
+          Refazer Teste
+        </button>
+      </section>
+    </div>
+
+
+    <!-- Rodapé -->
+    <footer class="mt-10 text-center text-xs text-cream/45 leading-relaxed">
+      The House Food &amp; Fun — Transformando pequenos momentos em grandes histórias.
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CATÁLOGO OFICIAL EXATO DA THE HOUSE (34 DRINKS DO CARDÁPIO ZIG)
+    // =========================================================================
+    const DRINK_CATALOG = [
+      // --- DRINKS BY THE HOUSE (Autorais, com álcool) ---
+      { nome: "ALL BLUE", categoria: "Drinks by The House", preco: "R$ 36,00", alcool: true, descricao: "O drink dos Chapéu de Palha, feito com rum, maçã, limão, abacaxi, gengibre, tropical blue e espuma de limão siciliano.", tags: ["cítrico", "refrescante", "aventura", "liberdade", "alegria", "one piece", "pirata", "rum", "abacaxi", "gengibre", "maçã", "limão", "mistura surpreendente"] },
+      { nome: "BARDOT", categoria: "Drinks by The House", preco: "R$ 36,00", alcool: true, descricao: "Gin, Aperol, Cointreau e limão siciliano. Seco e elegante.", tags: ["amargo", "cítrico", "romance", "elegante", "gin", "aperol", "cointreau", "limão", "seco"] },
+      { nome: "BLACK MADONNA", categoria: "Drinks by The House", preco: "R$ 38,00", alcool: true, descricao: "Jack Honey, xarope de mel artesanal, limão, licor fino e soda.", tags: ["doce", "refrescante", "whiskey", "mel", "limão", "soda", "música", "mistério", "jack"] },
+      { nome: "BOND MARTINI", categoria: "Drinks by The House", preco: "R$ 34,00", alcool: true, descricao: "Vodka, Martini dry e limão.", tags: ["amargo", "cítrico", "mistério", "aventura", "007", "james bond", "vodka", "martini", "seco", "clássico"] },
+      { nome: "CALICE DE FOGO 2.0", categoria: "Drinks by The House", preco: "R$ 39,00", alcool: true, descricao: "Entre chamas e mistérios, um drink que escolhe você! Gin, suco de laranja, limão, toranja, mel e soda de limão artesanal.", tags: ["cítrico", "mistura surpreendente", "mistério", "aventura", "harry potter", "gin", "laranja", "toranja", "mel", "limão"] },
+      { nome: "CITRIC SAGE", categoria: "Drinks by The House", preco: "R$ 34,00", alcool: true, descricao: "Para paladares que gostam de um toque mais cítrico, porém na medida certa. Gin de sálvia, licor de mandarino e blend de limão siciliano e limão tahiti.", tags: ["cítrico", "refrescante", "liberdade", "gin", "sálvia", "limão", "mandarino"] },
+      { nome: "CORLEONE", categoria: "Drinks by The House", preco: "R$ 42,00", alcool: true, descricao: "Ballantine's, Vermute Rosso, Amaretto e limão siciliano.", tags: ["amargo", "mistério", "nostalgia", "poderoso chefão", "godfather", "whiskey", "vermute", "amaretto", "limão"] },
+      { nome: "CUCA", categoria: "Drinks by The House", preco: "R$ 34,00", alcool: true, descricao: "Vodka, menta, maçã verde, kiwi e suco de laranja.", tags: ["refrescante", "doce", "alegria", "nostalgia", "vodka", "menta", "maçã verde", "kiwi", "laranja"] },
+      { nome: "DEAD POET", categoria: "Drinks by The House", preco: "R$ 34,00", alcool: true, descricao: "Xarope de beterraba, vinho tinto, Ramazzotti Amaro e limão.", tags: ["amargo", "mistura surpreendente", "nostalgia", "romance", "mistério", "sociedade dos poetas mortos", "vinho", "beterraba", "amaro", "limão"] },
+      { nome: "DK (DONKEY KONG)", categoria: "Drinks by The House", preco: "R$ 35,00", alcool: true, descricao: "Cachaça licorosa de banana, vodka, xarope de banana, hortelã e refrigerante cítrico. Drink doce, trazendo aquele sabor de bananinha da infância.", tags: ["doce", "nostalgia", "alegria", "game", "banana", "cachaça", "vodka", "hortelã"] },
+      { nome: "DRINK ME", categoria: "Drinks by The House", preco: "R$ 30,00", alcool: true, descricao: "Vodka, xarope de doce de leite, limão e espuma de gengibre.", tags: ["doce", "picante", "mistura surpreendente", "aventura", "mistério", "alice", "vodka", "doce de leite", "gengibre", "limão", "leite"] },
+      { nome: "GATSBY", categoria: "Drinks by The House", preco: "R$ 47,00", alcool: true, descricao: "Blend de Whiskey Jack 07 e Chivas 12 anos, xarope de especiarias orientais e limão.", tags: ["picante", "amargo", "mistério", "nostalgia", "romance", "great gatsby", "whiskey", "especiarias", "limão"] },
+      { nome: "JINXED WIZBEER", categoria: "Drinks by The House", preco: "R$ 41,00", alcool: true, descricao: "Rum, xarope de wizbeer, soda de limão siciliano e sorvete de creme.", tags: ["doce", "refrescante", "nostalgia", "alegria", "harry potter", "cerveja amanteigada", "rum", "sorvete", "leite", "limão"] },
+      { nome: "MAD", categoria: "Drinks by The House", preco: "R$ 36,00", alcool: true, descricao: "Gin, chá de frutas silvestres, licor fino, limão e tônica.", tags: ["refrescante", "cítrico", "romance", "alegria", "alice", "gin", "frutas silvestres", "chá", "tônica", "limão"] },
+      { nome: "NEW ORLEANS", categoria: "Drinks by The House", preco: "R$ 39,00", alcool: true, descricao: "Coquetel clássico da casa (descrição sob consulta no balcão).", tags: ["mistério", "nostalgia", "jazz", "clássico", "amargo", "mistura surpreendente"] },
+      { nome: "PENELOPE", categoria: "Drinks by The House", preco: "R$ 39,00", alcool: true, descricao: "Vodka, flor de sabugueiro, limão, suco de cranberry e algodão doce.", tags: ["doce", "romance", "alegria", "vodka", "cranberry", "algodão doce", "limão", "sabugueiro", "friends", "legalmente loira"] },
+      { nome: "RUMPLE", categoria: "Drinks by The House", preco: "R$ 38,00", alcool: true, descricao: "Jägermeister, flor de sabugueiro, Ramazzotti Rosato e maracujá. Um sabor único e surpreendente!", tags: ["mistura surpreendente", "picante", "amargo", "mistério", "aventura", "jagermeister", "maracujá", "sabugueiro", "once upon a time"] },
+      { nome: "SOUR MUSKY", categoria: "Drinks by The House", preco: "R$ 38,00", alcool: true, descricao: "Whiskey Jameson, redução de vinho, mel e maracujá.", tags: ["cítrico", "doce", "romance", "nostalgia", "whiskey", "vinho", "mel", "maracujá"] },
+      { nome: "TORETTO", categoria: "Drinks by The House", preco: "R$ 37,00", alcool: true, descricao: "Rum, aperitivo Aperol, xarope de melão, limão e Monster.", tags: ["aventura", "alegria", "liberdade", "cítrico", "mistura surpreendente", "velozes e furiosos", "rum", "aperol", "melão", "monster", "energético"] },
+      { nome: "W WHITE", categoria: "Drinks by The House", preco: "R$ 36,50", alcool: true, descricao: "Rum, licor fino, xarope de limão siciliano e limão macerado.", tags: ["cítrico", "refrescante", "mistério", "aventura", "breaking bad", "walter white", "rum", "limão"] },
+      { nome: "WICKED", categoria: "Drinks by The House", preco: "R$ 35,00", alcool: true, descricao: "Vodka, maçã verde, licor fino e limão.", tags: ["cítrico", "doce", "mistério", "aventura", "wicked", "vodka", "maçã verde", "limão"] },
+
+      // --- CLASSIC COCKTAILS BY THE HOUSE (Clássicos, com álcool) ---
+      { nome: "CAIPIRINHA", categoria: "Clássicos", preco: "R$ 34,50", alcool: true, descricao: "O drink clássico preferido dos brasileiros, feito ao estilo e sabor The House.", tags: ["cítrico", "refrescante", "alegria", "liberdade", "cachaça", "limão", "clássico", "brasil"] },
+      { nome: "CAIPIVODKA", categoria: "Clássicos", preco: "R$ 29,00", alcool: true, descricao: "O drink preferido dos brasileiros em sua versão com vodka, feito ao estilo The House.", tags: ["cítrico", "refrescante", "alegria", "vodka", "limão", "clássico"] },
+      { nome: "CAPTAIN JACK PINA COLADA", categoria: "Clássicos", preco: "R$ 39,00", alcool: true, descricao: "Rum, abacaxi, leite condensado, leite de coco e um toque de Malibu.", tags: ["doce", "aventura", "liberdade", "alegria", "piratas do caribe", "rum", "abacaxi", "coco", "leite"] },
+      { nome: "CARRIES COSMO", categoria: "Clássicos", preco: "R$ 40,00", alcool: true, descricao: "Cosmopolitan - Cointreau, suco de cranberry e limão.", tags: ["cítrico", "romance", "alegria", "sex and the city", "friends", "cointreau", "cranberry", "limão"] },
+      { nome: "DREAMSICLE BY THE HOUSE", categoria: "Clássicos", preco: "R$ 38,00", alcool: true, descricao: "Drink doce e cremoso com Vodka, suco de laranja, Cointreau, Amaretto e sorvete de creme.", tags: ["doce", "nostalgia", "alegria", "romance", "vodka", "laranja", "amaretto", "sorvete", "leite"] },
+      { nome: "DRY MARTINI", categoria: "Clássicos", preco: "R$ 36,00", alcool: true, descricao: "Gin, Vermouth Dry, limão e azeitona verde.", tags: ["amargo", "mistério", "gin", "vermouth", "limão", "seco", "clássico"] },
+      { nome: "ERNEST MOJITO", categoria: "Clássicos", preco: "R$ 32,00", alcool: true, descricao: "Rum cristal, limão, hortelã e soda de limão.", tags: ["refrescante", "cítrico", "liberdade", "alegria", "rum", "hortelã", "limão", "soda"] },
+      { nome: "GIN TONICA", categoria: "Clássicos", preco: "R$ 32,00", alcool: true, descricao: "Gin, água tônica e limão.", tags: ["refrescante", "amargo", "liberdade", "gin", "tônica", "limão"] },
+      { nome: "GIN TONICA SABORIZADA", categoria: "Clássicos", preco: "R$ 34,00", alcool: true, descricao: "Gin tônica saborizada com xaropes artesanais à escolha.", tags: ["refrescante", "doce", "alegria", "gin", "tônica", "xarope"] },
+      { nome: "JACK TEA/LIME", categoria: "Clássicos", preco: "R$ 34,00", alcool: true, descricao: "Refrescante e surpreendente, combina o sabor suave e amadeirado do whiskey Jack com a leveza do chá de pêssego.", tags: ["refrescante", "mistura surpreendente", "nostalgia", "liberdade", "whiskey", "jack", "chá", "pêssego"] },
+      { nome: "MANHATTAN BY THE HOUSE", categoria: "Clássicos", preco: "R$ 35,00", alcool: true, descricao: "Whiskey Jameson, Vermouth Rosso e bitter aromático.", tags: ["amargo", "mistério", "nostalgia", "nova york", "whiskey", "vermouth", "bitter"] },
+      { nome: "MARGARITA", categoria: "Clássicos", preco: "R$ 36,00", alcool: true, descricao: "Tequila José Cuervo, Cointreau, limão e a clássica bordinha de sal.", tags: ["cítrico", "aventura", "liberdade", "alegria", "tequila", "cointreau", "limão", "sal"] },
+      { nome: "NEGRONI", categoria: "Clássicos", preco: "R$ 45,00", alcool: true, descricao: "Gin, Campari e Vermouth Rosso.", tags: ["amargo", "mistério", "nostalgia", "gin", "campari", "vermouth"] }
+    ];
+
+    // Estado global
+    let currentResult = null;
+    let currentFormData = null;
+
+    // Referências do DOM
+    const formSection = document.getElementById('form-section');
+    const loadingSection = document.getElementById('loading-section');
+    const resultSection = document.getElementById('result-section');
+    const drinkForm = document.getElementById('drink-form');
+    const formError = document.getElementById('form-error');
+
+    const selectedFlavorInput = document.getElementById('selectedFlavor');
+    const selectedFeelingInput = document.getElementById('selectedFeeling');
+
+    // Buscar drink exato no catálogo
+    function findDrinkByName(name) {
+      if (!name) return null;
+      const clean = name.trim().toUpperCase();
+      return DRINK_CATALOG.find(d => d.nome.toUpperCase() === clean)
+        || DRINK_CATALOG.find(d => d.nome.toUpperCase().includes(clean) || clean.includes(d.nome.toUpperCase()))
+        || null;
+    }
+
+    // Integração com Gemini API retornando JSON estruturado
+    async function callGeminiAPI(formData, retries = 2) {
+      const apiKey = ""; // Injetada pelo ambiente em runtime
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const catalogListText = DRINK_CATALOG
+        .map(d => `- ${d.nome} (${d.categoria}): ${d.descricao}`)
+        .join('\n');
+
+      const systemPrompt = `Você é o head bartender criativo da "The House Food & Fun", um bar/restaurante Pop Speakeasy temático de cultura pop.
+Sua missão é analisar as 5 respostas do cliente e escolher OBRIGATORIAMENTE um drink EXATO da lista oficial abaixo para \`drink_nome\` e outro diferente para \`segundo_match\`.
+REGRAS:
+1. Conecte o filme/série, o personagem, o sabor e a sensação escolhida na justificativa \`por_que_combina\`.
+2. Responda em português do Brasil com tom envolvente, pop e caloroso.
+
+CATÁLOGO PERMITIDO:
+${catalogListText}`;
+
+      const userPrompt = `Respostas do cliente:
+- Nome: ${formData.userName || 'Cliente Especial'}
+- Filme/série: ${formData.movieOrSeries}
+- Personagem e por quê: ${formData.character}
+- Sabor favorito: ${formData.flavor}
+- Sensação no primeiro gole: ${formData.feeling}
+- Ingredientes favoritos (não pode faltar): ${formData.mustHave || 'Sem preferência específica'}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              drink_nome: { type: "STRING" },
+              match_score: { type: "INTEGER" },
+              titulo_carta: { type: "STRING" },
+              por_que_combina: { type: "STRING" },
+              segundo_match: { type: "STRING" },
+              perfil_sabor: {
+                type: "OBJECT",
+                properties: {
+                  Doce: { type: "INTEGER" },
+                  Cítrico: { type: "INTEGER" },
+                  Refrescante: { type: "INTEGER" },
+                  "Intenso/Amargo": { type: "INTEGER" },
+                  "Surpresa/Especiarias": { type: "INTEGER" }
+                },
+                required: ["Doce", "Cítrico", "Refrescante", "Intenso/Amargo", "Surpresa/Especiarias"]
+              }
+            },
+            required: [
+              "drink_nome",
+              "match_score",
+              "titulo_carta",
+              "por_que_combina",
+              "segundo_match",
+              "perfil_sabor"
+            ]
+          }
+        }
+      };
+
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Resposta vazia');
+          return JSON.parse(text);
+        } catch (err) {
+          if (attempt === retries) throw err;
+          await new Promise(res => setTimeout(res, 1000 * Math.pow(2, attempt)));
+        }
+      }
+    }
+
+    // Fallback local inteligente (funciona offline e usa o catálogo local)
+    function generateFallbackMatch(formData) {
+      let pool = DRINK_CATALOG.slice();
+
+      const flavorText = (formData.flavor || '').toLowerCase();
+      const feelingText = (formData.feeling || '').toLowerCase();
+      const queryText = [
+        formData.movieOrSeries,
+        formData.character,
+        flavorText,
+        feelingText,
+        formData.mustHave
+      ].join(' ').toLowerCase();
+
+      // Palavras-chave para analisar texto livre das perguntas 3 e 4
+      const flavorKeywords = {
+        doce: ['doce', 'açúcar', 'mel', 'chocolate', 'caramelo', 'algodão', 'sobremesa', 'cremoso', 'baunilha', 'doce de leite', 'banana'],
+        cítrico: ['cítrico', 'citrico', 'azedo', 'azedinho', 'limão', 'laranja', 'maracujá', 'toranja', 'abacaxi', 'fruta', 'frutas'],
+        amargo: ['amargo', 'seco', 'forte', 'intenso', 'café', 'cafe', 'campari', 'aperol', 'bitter', 'vermute', 'negroni', 'escuro'],
+        picante: ['picante', 'apimentado', 'gengibre', 'pimenta', 'especiaria', 'quente', 'marcante', 'ardido'],
+        refrescante: ['refrescante', 'leve', 'gelado', 'hortelã', 'menta', 'suave', 'fresco', 'tônica', 'soda', 'verão'],
+        'mistura surpreendente': ['surpreendente', 'diferente', 'exótico', 'inusitado', 'mistura', 'criativo', 'único', 'unico', 'louco', 'mágico']
+      };
+
+      const feelingKeywords = {
+        nostalgia: ['nostalgia', 'infância', 'passado', 'lembrança', 'memória', 'clássico', 'saudade', 'antigo'],
+        liberdade: ['liberdade', 'livre', 'voar', 'brisa', 'praia', 'verão', 'estrada', 'viagem', 'leveza'],
+        alegria: ['alegria', 'feliz', 'festa', 'divertido', 'risada', 'animado', 'energia', 'celebração', 'vibrante'],
+        romance: ['romance', 'amor', 'paixão', 'elegante', 'charme', 'suave', 'encontro', 'apaixonado', 'floral'],
+        aventura: ['aventura', 'adrenalina', 'coragem', 'ação', 'pirata', 'viagem', 'desafio', 'ousado', 'intenso'],
+        mistério: ['mistério', 'misterio', 'sombrio', 'enigma', 'noite', 'intrigante', 'segredo', 'mágico', 'magia', 'chamas']
+      };
+
+      const detectedFlavors = Object.keys(flavorKeywords).filter(k =>
+        flavorKeywords[k].some(kw => flavorText.includes(kw))
+      );
+      const detectedFeelings = Object.keys(feelingKeywords).filter(k =>
+        feelingKeywords[k].some(kw => feelingText.includes(kw))
+      );
+
+      const primaryFlavor = detectedFlavors[0] || 'mistura surpreendente';
+      const primaryFeeling = detectedFeelings[0] || 'alegria';
+
+      const scored = pool.map(d => {
+        let score = 50;
+        const hay = (d.nome + ' ' + d.descricao + ' ' + d.tags.join(' ')).toLowerCase();
+
+        detectedFlavors.forEach(fl => {
+          if (d.tags.some(t => t.toLowerCase() === fl)) score += 18;
+        });
+        detectedFeelings.forEach(fe => {
+          if (d.tags.some(t => t.toLowerCase() === fe)) score += 16;
+        });
+
+        if (formData.mustHave) {
+          formData.mustHave.toLowerCase().split(/[,;]+/).map(w => w.trim()).filter(Boolean).forEach(w => {
+            if (hay.includes(w)) score += 16;
+          });
+        }
+        d.tags.forEach(tag => {
+          if (queryText.includes(tag.toLowerCase())) score += 6;
+        });
+        return { drink: d, score };
+      }).sort((a, b) => b.score - a.score);
+
+      const best = scored[0]?.drink || pool[0];
+      const second = scored[1]?.drink || pool[1] || pool[0];
+      const displayName = formData.userName || 'você';
+
+      const baseProfiles = {
+        doce: { Doce: 88, Cítrico: 40, Refrescante: 62, 'Intenso/Amargo': 22, 'Surpresa/Especiarias': 45 },
+        cítrico: { Doce: 38, Cítrico: 92, Refrescante: 85, 'Intenso/Amargo': 35, 'Surpresa/Especiarias': 40 },
+        amargo: { Doce: 28, Cítrico: 52, Refrescante: 55, 'Intenso/Amargo': 90, 'Surpresa/Especiarias': 58 },
+        picante: { Doce: 35, Cítrico: 58, Refrescante: 48, 'Intenso/Amargo': 55, 'Surpresa/Especiarias': 92 },
+        refrescante: { Doce: 42, Cítrico: 78, Refrescante: 95, 'Intenso/Amargo': 25, 'Surpresa/Especiarias': 38 },
+        'mistura surpreendente': { Doce: 58, Cítrico: 70, Refrescante: 76, 'Intenso/Amargo': 55, 'Surpresa/Especiarias': 88 }
+      };
+
+      return {
+        drink_nome: best.nome,
+        match_score: Math.min(99, Math.max(84, scored[0]?.score || 91)),
+        titulo_carta: `Um brinde de ${primaryFeeling} feito para ${displayName}`,
+        por_que_combina: `Inspirado na atmosfera de "${formData.movieOrSeries}" e no jeito marcante do personagem que ${displayName} escolheu, o ${best.nome} traduz o perfil de sabor descrito ("${formData.flavor}") com a sensação de "${formData.feeling}" logo no primeiro gole.`,
+        segundo_match: second.nome,
+        perfil_sabor: baseProfiles[primaryFlavor] || baseProfiles['mistura surpreendente']
+      };
+    }
+
+    // Renderizar a Carta do Seu Drink
+    function renderResult(aiData, formData) {
+      const mainDrink = findDrinkByName(aiData.drink_nome) || DRINK_CATALOG[0];
+      const secondDrink = findDrinkByName(aiData.segundo_match)
+        || DRINK_CATALOG.find(d => d.nome !== mainDrink.nome)
+        || DRINK_CATALOG[1];
+
+      currentResult = { aiData, mainDrink, secondDrink };
+
+      document.getElementById('res-category').textContent = mainDrink.categoria;
+      document.getElementById('res-match-score').textContent = `${aiData.match_score || 94}% Compatível`;
+      document.getElementById('res-drink-name').textContent = mainDrink.nome;
+      document.getElementById('res-card-title').textContent = aiData.titulo_carta;
+      document.getElementById('res-official-desc').textContent = mainDrink.descricao;
+      document.getElementById('res-why').textContent = aiData.por_que_combina;
+
+      document.getElementById('res-second-name').textContent = secondDrink.nome;
+      document.getElementById('res-second-desc').textContent = secondDrink.descricao;
+
+      // Barras animadas de perfil de sabor (0-100)
+      const barsContainer = document.getElementById('res-flavor-bars');
+      barsContainer.innerHTML = '';
+      const keys = ['Doce', 'Cítrico', 'Refrescante', 'Intenso/Amargo', 'Surpresa/Especiarias'];
+      const gradients = {
+        Doce: 'from-gold to-yellow-200',
+        Cítrico: 'from-lime-400 to-amber-300',
+        Refrescante: 'from-emerald-400 to-teal-200',
+        'Intenso/Amargo': 'from-perk to-rose-500',
+        'Surpresa/Especiarias': 'from-purple-400 to-perk'
+      };
+
+      keys.forEach(key => {
+        const val = Math.max(0, Math.min(100, Number(aiData.perfil_sabor?.[key] ?? 50)));
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-cream/85 font-medium">${key}</span>
+            <span class="text-goldLight font-semibold">${val}%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-charcoal border border-gold/15 overflow-hidden">
+            <div class="flavor-bar-fill h-full rounded-full bg-gradient-to-r ${gradients[key]}" style="width: 0%;" data-target="${val}%"></div>
+          </div>
+        `;
+        barsContainer.appendChild(row);
+      });
+
+      loadingSection.classList.add('hidden');
+      resultSection.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          document.querySelectorAll('.flavor-bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.target;
+          });
+        }, 80);
+      });
+    }
+
+    // Submissão do formulário
+    drinkForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const movieOrSeries = document.getElementById('movieOrSeries').value.trim();
+      const character = document.getElementById('character').value.trim();
+      const flavor = selectedFlavorInput.value.trim();
+      const feeling = selectedFeelingInput.value.trim();
+
+      if (!movieOrSeries || !character || !flavor || !feeling) {
+        formError.classList.remove('hidden');
+        return;
+      }
+      formError.classList.add('hidden');
+
+      currentFormData = {
+        userName: document.getElementById('userName').value.trim(),
+        movieOrSeries,
+        character,
+        flavor,
+        feeling,
+        mustHave: document.getElementById('mustHave').value.trim(),
+      };
+
+      formSection.classList.add('hidden');
+      loadingSection.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      let aiData;
+      try {
+        aiData = await callGeminiAPI(currentFormData);
+      } catch (err) {
+        aiData = generateFallbackMatch(currentFormData);
+      }
+      renderResult(aiData, currentFormData);
+    });
+
+    // Refazer Teste
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      resultSection.classList.add('hidden');
+      formSection.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
